@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}О компании | Медицинский диагностический центр{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Hero секция -->
+    <div class="hero-section rounded-3 p-5 mb-5">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-4">О нашем медицинском центре</h1>
+                <p class="lead">Более 15 лет мы предоставляем качественные медицинские услуги, используя современное оборудование и передовые технологии.</p>
+            </div>
+            <div class="col-lg-4 text-center">
+                <i class="fas fa-heartbeat fa-10x text-primary opacity-50"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- История компании -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="mb-4">Наша история</h2>
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <p>Медицинский диагностический центр был основан в 2010 году с целью предоставления доступных и качественных медицинских услуг населению.</p>
+                            <p>За годы работы мы расширили спектр услуг, оснастили центр современным оборудованием и собрали команду высококвалифицированных специалистов.</p>
+                            <p>Сегодня мы являемся одним из ведущих диагностических центров в регионе, ежегодно обслуживая более 10,000 пациентов.</p>
+                        </div>
+                        <div class="col-lg-6">
+                            <img src="https://images.unsplash.com/photo-1516549655669-df6654e435de?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                 alt="Наш медицинский центр" class="img-fluid rounded shadow">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Миссия и ценности -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="mb-4">Миссия и ценности</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-heart fa-3x text-primary"></i>
+                            </div>
+                            <h4>Забота о пациентах</h4>
+                            <p class="text-muted">Пациент и его здоровье - наш главный приоритет. Мы создаем комфортные условия для диагностики и лечения.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-microscope fa-3x text-primary"></i>
+                            </div>
+                            <h4>Точность и качество</h4>
+                            <p class="text-muted">Используем современное оборудование и методики для точной диагностики и эффективного лечения.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-user-md fa-3x text-primary"></i>
+                            </div>
+                            <h4>Профессионализм</h4>
+                            <p class="text-muted">Наши специалисты регулярно повышают квалификацию и следят за новейшими разработками в медицине.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Команда врачей -->
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">Наша команда</h2>
+            {% if doctors %}
+            <div class="row g-4">
+                {% for doctor in doctors %}
+                <div class="col-lg-3 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        {% if doctor.photo %}
+                        <img src="{{ doctor.photo.url }}" class="card-img-top" alt="{{ doctor.name }}"
+                             style="height: 250px; object-fit: cover;">
+                        {% else %}
+                        <div class="text-center py-5 bg-light">
+                            <i class="fas fa-user-md fa-5x text-muted"></i>
+                        </div>
+                        {% endif %}
+                        <div class="card-body text-center">
+                            <h5 class="card-title">{{ doctor.name }}</h5>
+                            <p class="card-text text-muted">{{ doctor.get_specialization_display }}</p>
+                            <p class="card-text small">{{ doctor.qualification }}</p>
+                            <p class="card-text">
+                                <i class="fas fa-briefcase me-1"></i>
+                                {{ doctor.experience }} лет опыта
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <p class="mb-0">Информация о врачах временно недоступна.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Достижения -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 bg-light">
+                <div class="card-body p-5">
+                    <h3 class="text-center mb-4">Наши достижения</h3>
+                    <div class="row text-center">
+                        <div class="col-md-3 mb-3">
+                            <div class="display-4 fw-bold text-primary">15+</div>
+                            <p>Лет успешной работы</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="display-4 fw-bold text-primary">50+</div>
+                            <p>Квалифицированных специалистов</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="display-4 fw-bold text-primary">10000+</div>
+                            <p>Довольных пациентов ежегодно</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="display-4 fw-bold text-primary">200+</div>
+                            <p>Видов медицинских услуг</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

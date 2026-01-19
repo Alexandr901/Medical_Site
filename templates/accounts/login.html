@@ -1,0 +1,352 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Вход в систему | Медицинский диагностический центр{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-container {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .login-card {
+        border: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .login-header {
+        background: linear-gradient(45deg, #0d6efd, #0dcaf0);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .login-body {
+        padding: 30px;
+    }
+
+    .social-login {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 20px 0;
+    }
+
+    .social-btn {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 20px;
+        transition: transform 0.3s;
+    }
+
+    .social-btn:hover {
+        transform: translateY(-3px);
+    }
+
+    .google-btn {
+        background: #DB4437;
+    }
+
+    .facebook-btn {
+        background: #4267B2;
+    }
+
+    .twitter-btn {
+        background: #1DA1F2;
+    }
+
+    .divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .divider-text {
+        padding: 0 15px;
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+    .forgot-password {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .register-link {
+        text-align: center;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #dee2e6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="login-card">
+                <!-- Заголовок -->
+                <div class="login-header">
+                    <h2 class="mb-3">
+                        <i class="fas fa-sign-in-alt me-2"></i>Вход в личный кабинет
+                    </h2>
+                    <p class="mb-0">Войдите в свой аккаунт для доступа ко всем возможностям</p>
+                </div>
+
+                <!-- Сообщения -->
+                <div class="login-body">
+                    {% if messages %}
+                    <div class="mb-4">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Форма входа -->
+                    <form method="post" action="{% url 'login' %}">
+                        {% csrf_token %}
+
+                        <!-- Поля формы -->
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label">
+                                <i class="fas fa-user me-1"></i>Имя пользователя или Email
+                            </label>
+                            <input type="text"
+                                   name="username"
+                                   class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+                                   id="id_username"
+                                   value="{{ form.username.value|default:'' }}"
+                                   placeholder="Введите имя пользователя или email"
+                                   required>
+                            {% if form.username.errors %}
+                            <div class="invalid-feedback">
+                                {{ form.username.errors.0 }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_password" class="form-label">
+                                <i class="fas fa-lock me-1"></i>Пароль
+                            </label>
+                            <div class="input-group">
+                                <input type="password"
+                                       name="password"
+                                       class="form-control {% if form.password.errors %}is-invalid{% endif %}"
+                                       id="id_password"
+                                       placeholder="Введите ваш пароль"
+                                       required>
+                                <button type="button"
+                                        class="btn btn-outline-secondary"
+                                        id="togglePassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            {% if form.password.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.password.errors.0 }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Запомнить меня -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       id="remember_me"
+                                       name="remember_me">
+                                <label class="form-check-label" for="remember_me">
+                                    Запомнить меня
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Кнопка входа -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Войти в систему
+                            </button>
+                        </div>
+
+                        <!-- Социальный вход -->
+                        <div class="divider">
+                            <span class="divider-text">Или войдите через</span>
+                        </div>
+
+                        <div class="social-login">
+                            <a href="#" class="social-btn google-btn">
+                                <i class="fab fa-google"></i>
+                            </a>
+                            <a href="#" class="social-btn facebook-btn">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-btn twitter-btn">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+
+                        <!-- Забыли пароль? -->
+                        <div class="forgot-password">
+                            <a href="{% url 'password_reset' %}" class="text-decoration-none">
+                                <i class="fas fa-key me-1"></i>Забыли пароль?
+                            </a>
+                        </div>
+                    </form>
+
+                    <!-- Регистрация -->
+                    <div class="register-link">
+                        <p class="mb-2">Еще нет аккаунта?</p>
+                        <a href="{% url 'register' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-user-plus me-1"></i>Зарегистрироваться
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Информация о возможностях личного кабинета -->
+            <div class="card border-0 bg-light mt-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">
+                        <i class="fas fa-info-circle me-2 text-primary"></i>Возможности личного кабинета
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>Запись на прием онлайн
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>Просмотр истории посещений
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>Доступ к результатам анализов
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>Электронная медицинская карта
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>Онлайн-консультации
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <i class="fas fa-check-circle text-success me-2"></i>Управление профилем
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Переключение видимости пароля
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('id_password');
+
+        if (togglePassword && passwordInput) {
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+
+                // Изменяем иконку
+                const icon = this.querySelector('i');
+                if (type === 'password') {
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                } else {
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                }
+            });
+        }
+
+        // Автофокус на поле имени пользователя
+        const usernameInput = document.getElementById('id_username');
+        if (usernameInput) {
+            usernameInput.focus();
+        }
+
+        // Валидация формы
+        const loginForm = document.querySelector('form');
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                let isValid = true;
+
+                // Проверка обязательных полей
+                const requiredFields = this.querySelectorAll('[required]');
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        field.classList.add('is-invalid');
+                        isValid = false;
+                    }
+                });
+
+                if (!isValid) {
+                    e.preventDefault();
+
+                    // Прокрутка к первой ошибке
+                    const firstInvalid = this.querySelector('.is-invalid');
+                    if (firstInvalid) {
+                        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        firstInvalid.focus();
+                    }
+                }
+            });
+
+            // Убираем класс ошибки при вводе
+            const inputs = loginForm.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    if (this.classList.contains('is-invalid')) {
+                        this.classList.remove('is-invalid');
+                    }
+                });
+            });
+        }
+
+        // Сохранение логина при нажатии на чекбокс "Запомнить меня"
+        const rememberCheckbox = document.getElementById('remember_me');
+        const usernameField = document.getElementById('id_username');
+
+        if (rememberCheckbox && usernameField) {
+            // Проверяем сохраненное значение
+            const savedUsername = localStorage.getItem('remembered_username');
+            if (savedUsername) {
+                usernameField.value = savedUsername;
+                rememberCheckbox.checked = true;
+            }
+
+            // Сохраняем при отправке формы
+            loginForm.addEventListener('submit', function() {
+                if (rememberCheckbox.checked && usernameField.value) {
+                    localStorage.setItem('remembered_username', usernameField.value);
+                } else {
+                    localStorage.removeItem('remembered_username');
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

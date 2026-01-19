@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                {% if home_content %}
+                <h1 class="display-4 fw-bold mb-4">{{ home_content.title }}</h1>
+                <p class="lead mb-4">{{ home_content.subtitle }}</p>
+                {% else %}
+                <h1 class="display-4 fw-bold mb-4">Профессиональная медицинская диагностика</h1>
+                <p class="lead mb-4">Точная диагностика - залог правильного лечения. Мы используем современное оборудование и передовые технологии для вашего здоровья.</p>
+                {% endif %}
+                
+                <div class="d-flex gap-3">
+                    <a href="{% url 'appointment_create' %}" class="btn btn-light btn-lg appointment-btn">
+                        <i class="fas fa-calendar-plus me-2"></i> Записаться на прием
+                    </a>
+                    <a href="{% url 'service_list' %}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-search me-2"></i> Наши услуги
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                {% if home_content and home_content.main_image %}
+                <img src="{{ home_content.main_image.url }}" alt="Медицинская диагностика" class="img-fluid rounded shadow">
+                {% else %}
+                <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                     alt="Медицинская диагностика" class="img-fluid rounded shadow">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- О компании -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                {% if home_content and home_content.about_image %}
+                <img src="{{ home_content.about_image.url }}" alt="О компании" class="img-fluid rounded shadow">
+                {% else %}
+                <img src="https://images.unsplash.com/photo-1516549655669-df6654e435de?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                     alt="О компании" class="img-fluid rounded shadow">
+                {% endif %}
+            </div>
+            <div class="col-lg-6">
+                <h2 class="mb-4">
+                    {% if home_content %}{{ home_content.about_title }}{% else %}О нашей компании{% endif %}
+                </h2>
+                <p class="mb-4">
+                    {% if home_content %}
+                    {{ home_content.about_content }}
+                    {% else %}
+                    Мы - современный медицинский диагностический центр, предоставляющий полный спектр диагностических услуг. 
+                    Наша команда состоит из высококвалифицированных специалистов с многолетним опытом работы.
+                    {% endif %}
+                </p>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Современное оборудование</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Квалифицированные специалисты</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Быстрые результаты</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Комфортные условия</li>
+                </ul>
+                <a href="{% url 'about' %}" class="btn btn-outline-primary mt-3">Подробнее о компании</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Услуги -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="mb-3">
+                    {% if home_content %}{{ home_content.services_title }}{% else %}Наши услуги{% endif %}
+                </h2>
+                <p class="lead">
+                    {% if home_content %}
+                    {{ home_content.services_description }}
+                    {% else %}
+                    Мы предлагаем широкий спектр диагностических услуг для вашего здоровья
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-4">
+                <div class="card service-card h-100">
+                    {% if service.image %}
+                    <img src="{{ service.image.url }}" class="card-img-top" alt="{{ service.name }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ service.name }}</h5>
+                        <p class="card-text">{{ service.description|truncatewords:20 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary fw-bold">{{ service.price }} ₽</span>
+                            <a href="{% url 'service_detail' service.slug %}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Услуги временно недоступны</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{% url 'service_list' %}" class="btn btn-primary">Все услуги</a>
+        </div>
+    </div>
+</section>
+
+<!-- Врачи -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="mb-3">Наши врачи</h2>
+                <p class="lead">Профессионалы с многолетним опытом работы</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            {% for doctor in doctors %}
+            <div class="col-md-3">
+                <div class="card doctor-card h-100">
+                    {% if doctor.photo %}
+                    <img src="{{ doctor.photo.url }}" class="card-img-top" alt="{{ doctor.name }}" style="height: 250px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{ doctor.name }}</h5>
+                        <p class="card-text text-muted">{{ doctor.get_specialization_display }}</p>
+                        <p class="card-text small">{{ doctor.qualification }}</p>
+                        <p class="card-text"><i class="fas fa-briefcase me-1"></i> {{ doctor.experience }} лет опыта</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Информация о врачах временно недоступна</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Форма обратной связи -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <h3 class="text-center mb-4">Остались вопросы?</h3>
+                        <p class="text-center mb-4">Заполните форму, и мы свяжемся с вами в ближайшее время</p>
+                        
+                        <form method="post" action="{% url 'contacts' %}">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="id_name" class="form-label">Имя</label>
+                                    {{ contact_form.name }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="id_email" class="form-label">Email</label>
+                                    {{ contact_form.email }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="id_phone" class="form-label">Телефон</label>
+                                    {{ contact_form.phone }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="id_subject" class="form-label">Тема</label>
+                                    {{ contact_form.subject }}
+                                </div>
+                                <div class="col-12">
+                                    <label for="id_message" class="form-label">Сообщение</label>
+                                    {{ contact_form.message }}
+                                </div>
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-paper-plane me-2"></i> Отправить сообщение
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
