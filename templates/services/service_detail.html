@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ service.name }} | Медицинский диагностический центр{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Хлебные крошки -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'service_list' %}">Услуги</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ service.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Основная информация -->
+        <div class="col-lg-8">
+            <h1 class="mb-4">{{ service.name }}</h1>
+
+            {% if service.image %}
+            <img src="{{ service.image.url }}" class="img-fluid rounded mb-4" alt="{{ service.name }}">
+            {% else %}
+            <div class="bg-light rounded mb-4 p-5 text-center">
+                <i class="fas fa-stethoscope fa-5x text-muted"></i>
+            </div>
+            {% endif %}
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Описание услуги</h5>
+                    <p class="card-text">{{ service.full_description|linebreaks }}</p>
+                </div>
+            </div>
+
+            {% if service.preparation %}
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Подготовка к процедуре</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ service.preparation|linebreaks }}</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Боковая панель -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm sticky-top" style="top: 20px;">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Информация об услуге</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6>Категория</h6>
+                        <p class="mb-0">{{ service.category.name }}</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Цена</h6>
+                        <p class="h4 text-primary">{{ service.price }} ₽</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Длительность</h6>
+                        <p class="mb-0">{{ service.duration }} минут</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Срок получения результатов</h6>
+                        <p class="mb-0">{{ service.results_time }}</p>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'appointment_create' %}?service={{ service.id }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-calendar-plus me-2"></i>Записаться на прием
+                        </a>
+                        {% else %}
+                        <a href="{% url 'login' %}?next={% url 'appointment_create' %}?service={{ service.id }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Войти для записи
+                        </a>
+                        {% endif %}
+                        <a href="{% url 'service_list' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-list me-2"></i>Все услуги
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Похожие услуги -->
+    {% if related_services %}
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3 class="mb-4">Похожие услуги</h3>
+            <div class="row">
+                {% for related_service in related_services %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        {% if related_service.image %}
+                        <img src="{{ related_service.image.url }}" class="card-img-top" alt="{{ related_service.name }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ related_service.name }}</h5>
+                            <p class="card-text">{{ related_service.description|truncatewords:20 }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-primary fw-bold">{{ related_service.price }} ₽</span>
+                                <a href="{% url 'service_detail' related_service.slug %}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

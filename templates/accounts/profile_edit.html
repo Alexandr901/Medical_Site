@@ -1,0 +1,227 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Редактирование профиля | Медицинский диагностический центр{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-edit me-2"></i>Редактирование профиля
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    {% if messages %}
+                    <div class="mb-4">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="row g-3">
+                            <!-- Фото профиля -->
+                            <div class="col-12 text-center mb-4">
+                                {% if user.profile_picture %}
+                                <img src="{{ user.profile_picture.url }}"
+                                     alt="Текущее фото"
+                                     class="rounded-circle mb-3"
+                                     style="width: 150px; height: 150px; object-fit: cover;">
+                                {% else %}
+                                <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-3"
+                                     style="width: 150px; height: 150px;">
+                                    <span class="text-white display-4">{{ user.first_name|first|upper }}</span>
+                                </div>
+                                {% endif %}
+                                <div>
+                                    <label for="id_profile_picture" class="form-label">Изменить фото профиля</label>
+                                    {{ form.profile_picture }}
+                                </div>
+                            </div>
+
+                            <!-- Основная информация -->
+                            <div class="col-md-6">
+                                <label for="id_first_name" class="form-label">Имя *</label>
+                                <input type="text"
+                                       name="first_name"
+                                       class="form-control {% if form.first_name.errors %}is-invalid{% endif %}"
+                                       id="id_first_name"
+                                       value="{{ form.first_name.value|default:user.first_name }}"
+                                       required>
+                                {% if form.first_name.errors %}
+                                <div class="invalid-feedback">{{ form.first_name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="id_last_name" class="form-label">Фамилия *</label>
+                                <input type="text"
+                                       name="last_name"
+                                       class="form-control {% if form.last_name.errors %}is-invalid{% endif %}"
+                                       id="id_last_name"
+                                       value="{{ form.last_name.value|default:user.last_name }}"
+                                       required>
+                                {% if form.last_name.errors %}
+                                <div class="invalid-feedback">{{ form.last_name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="id_username" class="form-label">Имя пользователя *</label>
+                                <input type="text"
+                                       name="username"
+                                       class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+                                       id="id_username"
+                                       value="{{ form.username.value|default:user.username }}"
+                                       required>
+                                {% if form.username.errors %}
+                                <div class="invalid-feedback">{{ form.username.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="id_email" class="form-label">Email *</label>
+                                <input type="email"
+                                       name="email"
+                                       class="form-control {% if form.email.errors %}is-invalid{% endif %}"
+                                       id="id_email"
+                                       value="{{ form.email.value|default:user.email }}"
+                                       required>
+                                {% if form.email.errors %}
+                                <div class="invalid-feedback">{{ form.email.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="id_phone_number" class="form-label">Телефон *</label>
+                                <input type="tel"
+                                       name="phone_number"
+                                       class="form-control {% if form.phone_number.errors %}is-invalid{% endif %}"
+                                       id="id_phone_number"
+                                       value="{{ form.phone_number.value|default:user.phone_number }}"
+                                       placeholder="+7 (999) 999-99-99"
+                                       required>
+                                {% if form.phone_number.errors %}
+                                <div class="invalid-feedback">{{ form.phone_number.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="id_date_of_birth" class="form-label">Дата рождения</label>
+                                <input type="date"
+                                       name="date_of_birth"
+                                       class="form-control {% if form.date_of_birth.errors %}is-invalid{% endif %}"
+                                       id="id_date_of_birth"
+                                       value="{{ form.date_of_birth.value|date:'Y-m-d'|default:'' }}">
+                                {% if form.date_of_birth.errors %}
+                                <div class="invalid-feedback">{{ form.date_of_birth.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="id_gender" class="form-label">Пол</label>
+                                <select name="gender"
+                                        class="form-select {% if form.gender.errors %}is-invalid{% endif %}"
+                                        id="id_gender">
+                                    <option value="">Не указан</option>
+                                    <option value="M" {% if form.gender.value == 'M' or user.gender == 'M' %}selected{% endif %}>Мужской</option>
+                                    <option value="F" {% if form.gender.value == 'F' or user.gender == 'F' %}selected{% endif %}>Женский</option>
+                                    <option value="O" {% if form.gender.value == 'O' or user.gender == 'O' %}selected{% endif %}>Другое</option>
+                                </select>
+                                {% if form.gender.errors %}
+                                <div class="invalid-feedback">{{ form.gender.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="id_passport_number" class="form-label">Номер паспорта</label>
+                                <input type="text"
+                                       name="passport_number"
+                                       class="form-control {% if form.passport_number.errors %}is-invalid{% endif %}"
+                                       id="id_passport_number"
+                                       value="{{ form.passport_number.value|default:user.passport_number }}">
+                                {% if form.passport_number.errors %}
+                                <div class="invalid-feedback">{{ form.passport_number.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="id_insurance_number" class="form-label">Номер страховки</label>
+                                <input type="text"
+                                       name="insurance_number"
+                                       class="form-control {% if form.insurance_number.errors %}is-invalid{% endif %}"
+                                       id="id_insurance_number"
+                                       value="{{ form.insurance_number.value|default:user.insurance_number }}">
+                                {% if form.insurance_number.errors %}
+                                <div class="invalid-feedback">{{ form.insurance_number.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-12">
+                                <label for="id_address" class="form-label">Адрес</label>
+                                <textarea name="address"
+                                          class="form-control {% if form.address.errors %}is-invalid{% endif %}"
+                                          id="id_address"
+                                          rows="3">{{ form.address.value|default:user.address }}</textarea>
+                                {% if form.address.errors %}
+                                <div class="invalid-feedback">{{ form.address.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg me-3">
+                                <i class="fas fa-save me-2"></i>Сохранить изменения
+                            </button>
+                            <a href="{% url 'profile' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-2"></i>Отмена
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Маска для телефона
+        const phoneInput = document.getElementById('id_phone_number');
+        if (phoneInput) {
+            phoneInput.addEventListener('input', function(e) {
+                let value = this.value.replace(/\D/g, '');
+
+                if (value.length > 0) {
+                    if (value.length <= 3) {
+                        value = '+7 (' + value;
+                    } else if (value.length <= 6) {
+                        value = '+7 (' + value.substring(0, 3) + ') ' + value.substring(3);
+                    } else if (value.length <= 8) {
+                        value = '+7 (' + value.substring(0, 3) + ') ' + value.substring(3, 6) + '-' + value.substring(6);
+                    } else {
+                        value = '+7 (' + value.substring(0, 3) + ') ' + value.substring(3, 6) + '-' + value.substring(6, 8) + '-' + value.substring(8, 10);
+                    }
+                }
+
+                this.value = value;
+            });
+        }
+
+        // Фокус на первое поле
+        const firstInput = document.querySelector('input[type="text"], input[type="email"], input[type="tel"]');
+        if (firstInput) {
+            firstInput.focus();
+        }
+    });
+</script>
+{% endblock %}

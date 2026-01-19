@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Выход из системы | Медицинский диагностический центр{% endblock %}
+
+{% block extra_css %}
+<style>
+    .logout-container {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    .logout-card {
+        border: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    .logout-header {
+        background: linear-gradient(45deg, #6c757d, #adb5bd);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="logout-card">
+                <div class="logout-header">
+                    <h2 class="mb-3">
+                        <i class="fas fa-sign-out-alt me-2"></i>Выход из системы
+                    </h2>
+                    <p class="mb-0">Вы уверены, что хотите выйти?</p>
+                </div>
+                
+                <div class="card-body p-5 text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-door-open fa-4x text-muted mb-3"></i>
+                        <h3 class="mb-3">Вы вышли из системы</h3>
+                        <p class="text-muted mb-4">
+                            Ваша сессия была завершена. Для доступа к личному кабинету потребуется войти снова.
+                        </p>
+                    </div>
+                    
+                    <div class="d-grid gap-3">
+                        <a href="{% url 'login' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Войти снова
+                        </a>
+                        <a href="/" class="btn btn-outline-primary">
+                            <i class="fas fa-home me-2"></i>На главную страницу
+                        </a>
+                    </div>
+                    
+                    <div class="mt-5 pt-4 border-top">
+                        <h5 class="mb-3">Спасибо, что посетили наш медицинский центр!</h5>
+                        <p class="text-muted small mb-0">
+                            Надеемся, вы остались довольны нашими услугами.<br>
+                            Берегите свое здоровье!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Автоматический редирект на главную через 5 секунд
+        setTimeout(function() {
+            window.location.href = '/';
+        }, 5000);
+        
+        // Счетчик обратного отсчета
+        let countdown = 5;
+        const countdownElement = document.createElement('p');
+        countdownElement.className = 'text-muted small mt-3';
+        countdownElement.innerHTML = `Через <span id="countdown">${countdown}</span> секунд вы будете перенаправлены на главную страницу...`;
+        
+        const cardBody = document.querySelector('.card-body');
+        if (cardBody) {
+            cardBody.appendChild(countdownElement);
+            
+            const countdownSpan = document.getElementById('countdown');
+            if (countdownSpan) {
+                const countdownInterval = setInterval(function() {
+                    countdown--;
+                    countdownSpan.textContent = countdown;
+                    
+                    if (countdown <= 0) {
+                        clearInterval(countdownInterval);
+                    }
+                }, 1000);
+            }
+        }
+    });
+</script>
+{% endblock %}

@@ -28,6 +28,3 @@ USER django
 
 # Открываем порт
 EXPOSE 8000
-
-# Команда для запуска
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "3", "medical_site.wsgi:application"]
