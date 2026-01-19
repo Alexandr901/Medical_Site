@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}Новая запись | Медицинский диагностический центр{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-calendar-plus me-2"></i>Новая запись на прием
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    {% if messages %}
+                    <div class="mb-4">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_service" class="form-label">Услуга *</label>
+                                <select name="service" class="form-select {% if form.service.errors %}is-invalid{% endif %}" 
+                                        id="id_service" required>
+                                    <option value="">Выберите услугу</option>
+                                    {% for service in form.fields.service.queryset %}
+                                    <option value="{{ service.id }}" 
+                                            {% if form.service.value|stringformat:"s" == service.id|stringformat:"s" %}selected{% endif %}>
+                                        {{ service.name }} ({{ service.price }} ₽)
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                {% if form.service.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.service.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="id_doctor" class="form-label">Врач</label>
+                                <select name="doctor" class="form-select {% if form.doctor.errors %}is-invalid{% endif %}" 
+                                        id="id_doctor">
+                                    <option value="">Любой доступный врач</option>
+                                    {% for doctor in form.fields.doctor.queryset %}
+                                    <option value="{{ doctor.id }}"
+                                            {% if form.doctor.value|stringformat:"s" == doctor.id|stringformat:"s" %}selected{% endif %}>
+                                        {{ doctor.name }} - {{ doctor.get_specialization_display }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                {% if form.doctor.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.doctor.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="id_date_time" class="form-label">Дата и время *</label>
+                                <input type="datetime-local" 
+                                       name="date_time" 
+                                       class="form-control {% if form.date_time.errors %}is-invalid{% endif %}" 
+                                       id="id_date_time" 
+                                       value="{{ form.date_time.value|default:'' }}"
+                                       required>
+                                {% if form.date_time.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.date_time.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-12">
+                                <label for="id_symptoms" class="form-label">Симптомы / Жалобы</label>
+                                <textarea name="symptoms" 
+                                          class="form-control {% if form.symptoms.errors %}is-invalid{% endif %}" 
+                                          id="id_symptoms" 
+                                          rows="3">{{ form.symptoms.value|default:'' }}</textarea>
+                                <div class="form-text">
+                                    Опишите ваши симптомы или причину обращения
+                                </div>
+                                {% if form.symptoms.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.symptoms.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-check me-2"></i>Записаться на прием
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card border-0 bg-light mt-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">
+                        <i class="fas fa-info-circle me-2 text-primary"></i>Информация о записи
+                    </h5>
+                    <ul class="mb-0">
+                        <li>После создания записи с вами свяжется администратор для подтверждения</li>
+                        <li>Вы можете отменить запись не позднее чем за 24 часа до приема</li>
+                        <li>При себе необходимо иметь паспорт и медицинский полис</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Установка минимальной даты (сегодня)
+        const dateTimeInput = document.getElementById('id_date_time');
+        const now = new Date();
+        // Форматируем дату в формат YYYY-MM-DDTHH:mm
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        
+        dateTimeInput.min = `${year}-${month}-${day}T${hours}:${minutes}`;
+        
+        // Если есть GET параметр service, устанавливаем его в форме
+        const urlParams = new URLSearchParams(window.location.search);
+        const serviceId = urlParams.get('service');
+        if (serviceId) {
+            const serviceSelect = document.getElementById('id_service');
+            if (serviceSelect) {
+                serviceSelect.value = serviceId;
+            }
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.name }} | Медицинский диагностический центр{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Хлебные крошки -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'service_list' %}">Услуги</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 bg-light">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="display-6 fw-bold mb-3">{{ category.name }}</h1>
+                            <p class="lead mb-0">{{ category.description }}</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="{{ category.icon }} fa-6x text-primary opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if services %}
+    <div class="row">
+        <div class="col-12">
+            <h3 class="mb-4">Услуги в категории "{{ category.name }}"</h3>
+            <div class="row g-4">
+                {% for service in services %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        {% if service.image %}
+                        <img src="{{ service.image.url }}" class="card-img-top" alt="{{ service.name }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ service.name }}</h5>
+                            <p class="card-text">{{ service.description|truncatewords:30 }}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <div>
+                                    <span class="text-primary fw-bold">{{ service.price }} ₽</span>
+                                    <br>
+                                    <small class="text-muted">{{ service.duration }} мин.</small>
+                                </div>
+                                <div>
+                                    <a href="{% url 'service_detail' service.slug %}" 
+                                       class="btn btn-sm btn-outline-primary me-2">
+                                        Подробнее
+                                    </a>
+                                    {% if user.is_authenticated %}
+                                    <a href="{% url 'appointment_create' %}?service={{ service.id }}" 
+                                       class="btn btn-sm btn-primary">
+                                        Записаться
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <p class="mb-0 text-center">В этой категории пока нет услуг</p>
+    </div>
+    {% endif %}
+
+    <div class="text-center mt-5">
+        <a href="{% url 'service_list' %}" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-2"></i>Вернуться к списку всех услуг
+        </a>
+    </div>
+</div>
+{% endblock %}

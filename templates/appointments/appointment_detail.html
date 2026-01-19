@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block title %}Запись №{{ appointment.id }} | Медицинский диагностический центр{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Главная</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'appointment_list' %}">Мои записи</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Запись №{{ appointment.id }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Информация о записи</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h6>Номер записи</h6>
+                            <p class="mb-0">№{{ appointment.id }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6>Дата создания</h6>
+                            <p class="mb-0">{{ appointment.created_at|date:"d.m.Y H:i" }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6>Дата и время приема</h6>
+                            <p class="mb-0">{{ appointment.date_time|date:"d.m.Y H:i" }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6>Статус</h6>
+                            <span class="badge 
+                                {% if appointment.status == 'completed' %}bg-success
+                                {% elif appointment.status == 'confirmed' %}bg-primary
+                                {% elif appointment.status == 'pending' %}bg-warning
+                                {% elif appointment.status == 'cancelled' %}bg-danger
+                                {% else %}bg-secondary{% endif %}">
+                                {{ appointment.get_status_display }}
+                            </span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6>Услуга</h6>
+                            <p class="mb-0">{{ appointment.service.name }}</p>
+                            <small class="text-muted">{{ appointment.service.category.name }}</small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6>Врач</h6>
+                            <p class="mb-0">
+                                {% if appointment.doctor %}
+                                    {{ appointment.doctor.name }}
+                                {% else %}
+                                    <span class="text-muted">Не назначен</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        {% if appointment.symptoms %}
+                        <div class="col-12 mb-3">
+                            <h6>Симптомы / Жалобы</h6>
+                            <p class="mb-0">{{ appointment.symptoms|linebreaks }}</p>
+                        </div>
+                        {% endif %}
+                        {% if appointment.notes %}
+                        <div class="col-12 mb-3">
+                            <h6>Заметки врача</h6>
+                            <p class="mb-0">{{ appointment.notes|linebreaks }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            {% if diagnostic_result %}
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Результаты диагностики</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <h6>Описание результатов</h6>
+                            <p class="mb-0">{{ diagnostic_result.description|linebreaks }}</p>
+                        </div>
+                        {% if diagnostic_result.doctor_notes %}
+                        <div class="col-12 mb-3">
+                            <h6>Заметки врача</h6>
+                            <p class="mb-0">{{ diagnostic_result.doctor_notes|linebreaks }}</p>
+                        </div>
+                        {% endif %}
+                        {% if diagnostic_result.recommendations %}
+                        <div class="col-12 mb-3">
+                            <h6>Рекомендации</h6>
+                            <p class="mb-0">{{ diagnostic_result.recommendations|linebreaks }}</p>
+                        </div>
+                        {% endif %}
+                        {% if diagnostic_result.file %}
+                        <div class="col-12 mb-3">
+                            <h6>Файл с результатами</h6>
+                            <a href="{{ diagnostic_result.file.url }}" class="btn btn-outline-primary" download>
+                                <i class="fas fa-download me-2"></i>Скачать результаты
+                            </a>
+                        </div>
+                        {% endif %}
+                        {% if diagnostic_result.next_appointment_date %}
+                        <div class="col-12">
+                            <h6>Дата следующего приема</h6>
+                            <p class="mb-0">{{ diagnostic_result.next_appointment_date|date:"d.m.Y" }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm sticky-top" style="top: 20px;">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Действия</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'appointment_list' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left me-2"></i>Вернуться к списку
+                        </a>
+                        
+                        {% if appointment.status in 'pending,confirmed' %}
+                        <a href="{% url 'appointment_cancel' appointment.id %}" 
+                           class="btn btn-outline-danger"
+                           onclick="return confirm('Вы уверены, что хотите отменить запись?');">
+                            <i class="fas fa-times me-2"></i>Отменить запись
+                        </a>
+                        {% endif %}
+                        
+                        {% if user.is_staff %}
+                        <a href="/admin/appointments/appointment/{{ appointment.id }}/change/" 
+                           class="btn btn-outline-secondary">
+                            <i class="fas fa-edit me-2"></i>Редактировать в админке
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,481 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Контакты | Медицинский диагностический центр{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-info-card {
+        transition: transform 0.3s;
+    }
+
+    .contact-info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .map-container {
+        height: 400px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .contact-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(45deg, #0d6efd, #0dcaf0);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+
+    .contact-form-card {
+        border: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Заголовок -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-5 fw-bold mb-3">Контакты</h1>
+            <p class="lead">Свяжитесь с нами любым удобным способом</p>
+        </div>
+    </div>
+
+    <!-- Контактная информация -->
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card contact-info-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="contact-icon mx-auto">
+                        <i class="fas fa-map-marker-alt fa-lg text-white"></i>
+                    </div>
+                    <h4 class="card-title mb-3">Адрес</h4>
+                    <p class="card-text">
+                        г. Москва, ул. Медицинская, д. 15<br>
+                        БЦ "Медицинский", этаж 3
+                    </p>
+                    <div class="mt-3">
+                        <a href="#map" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-directions me-1"></i> Построить маршрут
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card contact-info-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="contact-icon mx-auto">
+                        <i class="fas fa-phone fa-lg text-white"></i>
+                    </div>
+                    <h4 class="card-title mb-3">Телефоны</h4>
+                    <p class="card-text">
+                        <strong>Регистратура:</strong><br>
+                        <a href="tel:+74951234567" class="text-decoration-none">+7 (495) 123-45-67</a>
+                    </p>
+                    <p class="card-text">
+                        <strong>Справочная:</strong><br>
+                        <a href="tel:+74957654321" class="text-decoration-none">+7 (495) 765-43-21</a>
+                    </p>
+                    <p class="card-text">
+                        <strong>Экстренная связь:</strong><br>
+                        <a href="tel:+79001234567" class="text-decoration-none">+7 (900) 123-45-67</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card contact-info-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="contact-icon mx-auto">
+                        <i class="fas fa-clock fa-lg text-white"></i>
+                    </div>
+                    <h4 class="card-title mb-3">Режим работы</h4>
+                    <p class="card-text">
+                        <strong>Понедельник - Пятница:</strong><br>
+                        8:00 - 20:00
+                    </p>
+                    <p class="card-text">
+                        <strong>Суббота:</strong><br>
+                        9:00 - 18:00
+                    </p>
+                    <p class="card-text">
+                        <strong>Воскресенье:</strong><br>
+                        10:00 - 16:00
+                    </p>
+                    <p class="card-text text-muted small">
+                        * Прием ведется по предварительной записи
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Карта и форма -->
+    <div class="row g-4 mb-5">
+        <!-- Карта -->
+        <div class="col-lg-6">
+            <div id="map" class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.3729516176985!2d37.61755431593061!3d55.75582528055303!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a50b315e573%3A0xa886bf5a3d9b2e68!2z0JzQvtGB0LrQstCw!5e0!3m2!1sru!2sru!4v1647361234567!5m2!1sru!2sru"
+                    width="100%"
+                    height="100%"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <!-- Как добраться -->
+            <div class="mt-4">
+                <h4><i class="fas fa-subway me-2"></i> Как добраться</h4>
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <h6 class="text-primary">На метро:</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-1"><i class="fas fa-train text-success me-2"></i> Станция "Медицинская"</li>
+                            <li class="mb-1"><i class="fas fa-walking me-2"></i> 5 минут пешком</li>
+                            <li>Выход из метро №4</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-primary">На автомобиле:</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-1"><i class="fas fa-car text-warning me-2"></i> Парковка у входа</li>
+                            <li class="mb-1"><i class="fas fa-parking me-2"></i> Бесплатно для пациентов</li>
+                            <li>50 парковочных мест</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Форма обратной связи -->
+        <div class="col-lg-6">
+            <div class="card contact-form-card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-envelope me-2"></i> Форма обратной связи</h4>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-muted mb-4">
+                        Заполните форму ниже, и мы свяжемся с вами в течение 24 часов.
+                        Звездочкой (*) отмечены обязательные поля.
+                    </p>
+
+                    <form method="post" action="{% url 'contacts' %}">
+                        {% csrf_token %}
+
+                        {% if messages %}
+                        <div class="mb-4">
+                            {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_name" class="form-label">Имя *</label>
+                                <input type="text"
+                                       class="form-control {% if form.name.errors %}is-invalid{% endif %}"
+                                       id="id_name"
+                                       name="name"
+                                       value="{{ form.name.value|default:'' }}"
+                                       required>
+                                {% if form.name.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.name.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="id_email" class="form-label">Email *</label>
+                                <input type="email"
+                                       class="form-control {% if form.email.errors %}is-invalid{% endif %}"
+                                       id="id_email"
+                                       name="email"
+                                       value="{{ form.email.value|default:'' }}"
+                                       required>
+                                {% if form.email.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.email.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="id_phone" class="form-label">Телефон</label>
+                                <input type="tel"
+                                       class="form-control {% if form.phone.errors %}is-invalid{% endif %}"
+                                       id="id_phone"
+                                       name="phone"
+                                       value="{{ form.phone.value|default:'' }}"
+                                       placeholder="+7 (___) ___-__-__">
+                                {% if form.phone.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.phone.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="id_subject" class="form-label">Тема *</label>
+                                <select class="form-select {% if form.subject.errors %}is-invalid{% endif %}"
+                                        id="id_subject"
+                                        name="subject"
+                                        required>
+                                    <option value="">Выберите тему</option>
+                                    <option value="Запись на прием" {% if form.subject.value == "Запись на прием" %}selected{% endif %}>Запись на прием</option>
+                                    <option value="Вопрос о услугах" {% if form.subject.value == "Вопрос о услугах" %}selected{% endif %}>Вопрос об услугах</option>
+                                    <option value="Сотрудничество" {% if form.subject.value == "Сотрудничество" %}selected{% endif %}>Сотрудничество</option>
+                                    <option value="Жалоба" {% if form.subject.value == "Жалоба" %}selected{% endif %}>Жалоба</option>
+                                    <option value="Другое" {% if form.subject.value == "Другое" %}selected{% endif %}>Другое</option>
+                                </select>
+                                {% if form.subject.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.subject.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-12">
+                                <label for="id_message" class="form-label">Сообщение *</label>
+                                <textarea class="form-control {% if form.message.errors %}is-invalid{% endif %}"
+                                          id="id_message"
+                                          name="message"
+                                          rows="4"
+                                          required>{{ form.message.value|default:'' }}</textarea>
+                                {% if form.message.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.message.errors.0 }}
+                                </div>
+                                {% endif %}
+                                <div class="form-text">
+                                    Опишите подробно ваш вопрос или проблему
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           id="id_agree"
+                                           name="agree"
+                                           required>
+                                    <label class="form-check-label" for="id_agree">
+                                        Я согласен на обработку персональных данных *
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary btn-lg w-100">
+                                    <i class="fas fa-paper-plane me-2"></i> Отправить сообщение
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Дополнительная контактная информация -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 bg-light">
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-4 mb-md-0">
+                            <div class="mb-3">
+                                <i class="fas fa-envelope-open-text fa-3x text-primary"></i>
+                            </div>
+                            <h5>Email для связи</h5>
+                            <p class="mb-1">
+                                <a href="mailto:info@meddiagnostic.ru" class="text-decoration-none">
+                                    info@meddiagnostic.ru
+                                </a>
+                            </p>
+                            <p class="mb-1">
+                                <a href="mailto:reception@meddiagnostic.ru" class="text-decoration-none">
+                                    reception@meddiagnostic.ru
+                                </a>
+                            </p>
+                        </div>
+
+                        <div class="col-md-4 text-center mb-4 mb-md-0">
+                            <div class="mb-3">
+                                <i class="fas fa-comment-dots fa-3x text-primary"></i>
+                            </div>
+                            <h5>Онлайн-консультация</h5>
+                            <p class="mb-1">
+                                <a href="https://t.me/meddiagnostic_bot" class="text-decoration-none">
+                                    <i class="fab fa-telegram me-1"></i> Telegram-бот
+                                </a>
+                            </p>
+                            <p class="mb-1">
+                                <a href="https://wa.me/79001234567" class="text-decoration-none">
+                                    <i class="fab fa-whatsapp me-1"></i> WhatsApp
+                                </a>
+                            </p>
+                        </div>
+
+                        <div class="col-md-4 text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-file-contract fa-3x text-primary"></i>
+                            </div>
+                            <h5>Реквизиты</h5>
+                            <p class="mb-1 small">ООО "Медицинский Диагностический Центр"</p>
+                            <p class="mb-1 small">ИНН 7712345678, КПП 771201001</p>
+                            <p class="small">ОГРН 1187746123456</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3 class="mb-4"><i class="fas fa-question-circle me-2"></i> Часто задаваемые вопросы</h3>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            Как записаться на прием?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Вы можете записаться на прием через форму на этой странице, по телефону +7 (495) 123-45-67,
+                            или через личный кабинет на нашем сайте.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            Есть ли бесплатная парковка?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Да, для пациентов нашего центра предоставляется бесплатная парковка на 50 мест
+                            на территории медицинского центра.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Можно ли получить консультацию онлайн?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Да, мы предоставляем онлайн-консультации через Telegram-бот и WhatsApp.
+                            Ссылки на мессенджеры указаны выше.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Маска для телефона
+    document.addEventListener('DOMContentLoaded', function() {
+        const phoneInput = document.getElementById('id_phone');
+
+        if (phoneInput) {
+            phoneInput.addEventListener('input', function(e) {
+                let value = this.value.replace(/\D/g, '');
+
+                if (value.length > 0) {
+                    if (value.length <= 3) {
+                        value = '+7 (' + value;
+                    } else if (value.length <= 6) {
+                        value = '+7 (' + value.substring(0, 3) + ') ' + value.substring(3);
+                    } else if (value.length <= 8) {
+                        value = '+7 (' + value.substring(0, 3) + ') ' + value.substring(3, 6) + '-' + value.substring(6);
+                    } else {
+                        value = '+7 (' + value.substring(0, 3) + ') ' + value.substring(3, 6) + '-' + value.substring(6, 8) + '-' + value.substring(8, 10);
+                    }
+                }
+
+                this.value = value;
+            });
+        }
+
+        // Плавная прокрутка к карте
+        const mapLinks = document.querySelectorAll('a[href="#map"]');
+        mapLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const mapElement = document.getElementById('map');
+                if (mapElement) {
+                    mapElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Валидация формы
+        const contactForm = document.querySelector('form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                let isValid = true;
+
+                // Проверка обязательных полей
+                const requiredFields = contactForm.querySelectorAll('[required]');
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        field.classList.add('is-invalid');
+                        isValid = false;
+                    }
+                });
+
+                if (!isValid) {
+                    e.preventDefault();
+
+                    // Прокрутка к первой ошибке
+                    const firstInvalid = contactForm.querySelector('.is-invalid');
+                    if (firstInvalid) {
+                        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        firstInvalid.focus();
+                    }
+                }
+            });
+
+            // Убираем класс ошибки при вводе
+            const inputs = contactForm.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    if (this.classList.contains('is-invalid')) {
+                        this.classList.remove('is-invalid');
+                    }
+                });
+            });
+        }
+    });
+</script>
+{% endblock %}
